@@ -3,410 +3,645 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VortPlayX | Gaming Store</title>
-
+<meta name="theme-color" content="#090e1b">
+<title>VortPlayX | Gaming World</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
- font-family:Arial,sans-serif;
- background:#080b14;color:white;
+:root{--bg:#080d18;--panel:#111b2d;--panel2:#17243a;--line:#263750;--text:#f4f7fc;--muted:#9eacc1;--blue:#20b8f3;--cyan:#55d7ff;--purple:#7c5cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+button,input{font:inherit}
+a{color:inherit;text-decoration:none}
+.container{width:min(1240px,92%);margin:auto}
+.topbar{background:#080d18ef;border-bottom:1px solid #26344b;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.logo{font-size:27px;font-weight:950;letter-spacing:-1px;color:#fff}
+.logo span{color:var(--blue)}
+.nav{display:flex;align-items:center;gap:25px;color:#c4cede;font-size:14px}
+.nav a:hover{color:var(--cyan)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.icon-btn,.auth-btn{border:1px solid var(--line);background:#142036;color:#fff;border-radius:9px;padding:10px 14px;cursor:pointer}
+.auth-btn.primary{background:linear-gradient(135deg,#159bd9,#2868d8);border:0;font-weight:700}
+.hero{position:relative;overflow:hidden;min-height:440px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(5,10,20,.96),rgba(5,10,20,.2)),url("background.jpg") center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 32%);pointer-events:none}
+.hero-content{position:relative;z-index:1;padding:70px 0;max-width:650px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:18px}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;font-weight:950}
+.hero h1 span{color:var(--blue)}
+.hero p{color:#c2ccda;line-height:1.7;font-size:16px;max-width:520px;margin:20px 0 27px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:9px;padding:13px 19px;background:linear-gradient(135deg,#17aee8,#286ce0);color:white;font-weight:800;cursor:pointer}
+.btn.secondary{background:#1a2941;border:1px solid #344862}
+.stats{display:flex;gap:28px;margin-top:32px;color:#b8c5d6;font-size:12px}
+.stats strong{display:block;color:white;font-size:18px;margin-bottom:3px}
+.section{padding:48px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+.kicker{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.8px;margin-bottom:8px}
+.section-title{font-size:clamp(24px,3vw,32px);font-weight:900}
+.section-sub{color:var(--muted);font-size:13px;margin-top:7px}
+.featured{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.feature-card{position:relative;min-height:230px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#111b2d}
+.feature-card img{width:100%;height:100%;min-height:230px;object-fit:cover;display:block;opacity:.72}
+.feature-overlay{position:absolute;inset:0;padding:25px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,#050a15,transparent 85%)}
+.feature-overlay h3{font-size:24px;margin:8px 0}
+.tag{display:inline-flex;width:max-content;background:#0b9bd4;color:white;border-radius:5px;padding:5px 8px;font-size:10px;font-weight:800}
+.category-strip{display:flex;gap:10px;overflow-x:auto;padding:3px 0 12px}
+.category{white-space:nowrap;border:1px solid var(--line);background:#111b2d;color:#c9d4e3;padding:11px 17px;border-radius:8px;cursor:pointer;font-size:13px}
+.category.active,.category:hover{background:#087fb9;border-color:#159edb;color:white}
+.toolbar{display:flex;gap:12px;align-items:center;margin:18px 0 22px}
+.search-wrap{flex:1;position:relative}
+.search-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8091aa}
+.search{width:100%;background:#111b2d;border:1px solid var(--line);border-radius:9px;color:white;padding:14px 14px 14px 42px;outline:none}
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.game{background:linear-gradient(180deg,#142036,#0f1828);border:1px solid #263750;border-radius:13px;overflow:hidden;transition:.22s;min-width:0}
+.game:hover{transform:translateY(-5px);border-color:#168fc9;box-shadow:0 14px 35px #0005}
+.game-image{height:165px;position:relative;background:#1b2940;overflow:hidden}
+.game-image img{width:100%;height:100%;object-fit:cover;display:block}
+.platform{position:absolute;left:11px;top:11px;background:#07101ddf;border:1px solid #ffffff20;padding:5px 8px;border-radius:5px;font-size:10px;font-weight:800}
+.game-info{padding:15px}
+.game-info h3{font-size:16px;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-info p{font-size:12px;color:var(--muted);line-height:1.55;min-height:38px}
+.game-meta{font-size:11px;color:#58cfff;margin:12px 0}
+.card-actions{display:flex;gap:8px}
+.card-actions button{padding:9px 10px;border-radius:7px;border:0;cursor:pointer;font-size:12px;font-weight:700}
+.details{flex:1;background:#087fb9;color:white}
+.favorite{background:#263650;color:#fff;min-width:39px}
+.favorite.saved{background:#9c315a}
+.empty{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted);background:#111b2d;border:1px dashed var(--line);border-radius:12px}
+.about,.contact-section{background:linear-gradient(120deg,#101b2d,#0c1422);border:1px solid var(--line);border-radius:15px;padding:28px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.about p,.contact-copy p{color:var(--muted);line-height:1.8;font-size:14px}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.point{background:#17243a;border:1px solid #293b55;padding:14px;border-radius:9px;font-size:12px;color:#d8e2ef}
+.point b{display:block;color:var(--cyan);font-size:15px;margin-bottom:5px}
+footer{border-top:1px solid #202e43;padding:28px 0;color:#8190a6;font-size:12px;margin-top:25px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:#020611d9;backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.modal-box{background:#111b2d;border:1px solid #34445e;border-radius:15px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:24px}
+.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-top h2{font-size:22px}
+.close{background:#263650;border:0;color:white;border-radius:7px;padding:8px 11px;cursor:pointer}
+.modal-box img{width:100%;max-height:240px;object-fit:cover;border-radius:9px;margin:10px 0}
+.modal-box p{color:#c0cada;line-height:1.65;font-size:13px;margin:9px 0}
+.form-field{margin:13px 0}
+.form-field label{display:block;color:#c7d3e3;font-size:12px;margin-bottom:7px}
+.form-field input,.contact-form textarea{width:100%;background:#0b1423;border:1px solid #34445e;color:#fff;padding:12px;border-radius:8px;outline:none}
+.form-note{color:#91a0b5;font-size:11px;line-height:1.6;margin-top:12px}
+.form-error{color:#ff8d9e;font-size:12px;margin-top:10px}
+.form-success{color:#78e0b2;font-size:12px;margin-top:10px}
+.google-auth-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 16px;border-radius:9px;border:1px solid #d5d9df;background:#fff;color:#202124;font-weight:700;cursor:pointer;transition:.2s}
+.google-auth-btn:hover{background:#f1f3f4}
+.google-auth-btn:disabled{opacity:.65;cursor:wait}
+.google-g{font-weight:900;font-size:20px;color:#4285f4}
+.profile-row{display:flex;align-items:center;gap:13px;background:#17243a;padding:14px;border-radius:10px;margin:12px 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.contact-copy p{margin-top:12px}
+.contact-form{background:#111b2d;border:1px solid #263750;border-radius:12px;padding:20px}
+.contact-form textarea{min-height:120px;resize:vertical;font:inherit}
+.contact-form input[type="text"],.contact-form input[type="email"]{width:100%;background:#0b1423;border:1px solid #34445e;color:#fff;padding:12px;border-radius:8px}
+.contact-form input[type="file"]{width:100%;color:#c7d3e3;font-size:12px}
+.upload-box{border:1px dashed #3c5b7c;border-radius:9px;padding:14px;background:#0b1423}
+.upload-hint{font-size:11px;color:#91a0b5;line-height:1.6;margin-top:7px}
+#imagePreview{display:none;max-width:100%;max-height:190px;object-fit:contain;border-radius:8px;margin-top:12px}
+.hidden{display:none!important}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#169ed8,#7659e8);font-weight:900}
+@media(max-width:950px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ .header{height:auto;min-height:68px;flex-wrap:wrap;padding:13px 0}
+ .nav{order:3;width:100%;justify-content:center;gap:12px;padding:5px 0;font-size:12px}
+ .hero{min-height:370px}.featured,.about,.contact-grid{grid-template-columns:1fr}
+ .feature-card,.feature-card img{min-height:190px}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .game-image{height:125px}.game-info{padding:11px}
+ .section{padding:35px 0}.contact-section{padding:20px}
 }
-header{
- display:flex;justify-content:space-between;align-items:center;
- padding:22px 7%;background:#090d18;
- border-bottom:1px solid #20283a;
- position:sticky;top:0;z-index:10;
-}
-.logo{font-size:27px;font-weight:900;color:#35c8ff}
-nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px}
-nav a:hover{color:#35c8ff}
-
-.hero{
- min-height:390px;padding:90px 8%;
- display:flex;flex-direction:column;justify-content:center;
- background:linear-gradient(90deg,rgba(3,7,18,.95),rgba(3,7,18,.35)),url("background.jpg") center/cover;
-}
-.hero h1{font-size:48px;max-width:600px}
-.hero p{color:#c3c9d5;margin:18px 0;font-size:17px}
-.main-btn{
- display:inline-block;background:#18a9e5;color:white;
- padding:13px 24px;border-radius:7px;text-decoration:none;
- width:max-content;font-weight:bold;
-}
-
-section{padding:45px 7%}
-.section-title{font-size:27px;margin-bottom:25px}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
-input{
- background:#151d2c;color:white;border:1px solid #303b50;
- padding:13px;border-radius:7px;outline:none;
-}
-#search{flex:1;min-width:200px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}
-.filters button,.fav-filter{
- background:#182235;color:white;border:1px solid #303b50;
- padding:11px 17px;border-radius:7px;cursor:pointer;
-}
-.filters button.active,.filters button:hover,.fav-filter:hover,
-.fav-filter.active{
- background:#119edc;border-color:#119edc;
-}
-
-.games{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:22px;
-}
-.game{
- background:#111a2a;border:1px solid #26344b;
- border-radius:12px;overflow:hidden;transition:.25s;
-}
-.game:hover{transform:translateY(-5px);border-color:#20baff}
-.game img{width:100%;height:155px;object-fit:cover}
-.game-info{padding:17px}
-.game-info h3{font-size:19px;margin-bottom:9px}
-.game-info p{color:#aeb9ca;font-size:13px;line-height:1.5}
-.game-meta{font-size:12px;color:#46caff;margin:12px 0}
-.card-actions{display:flex;gap:8px;margin-top:13px}
-.card-actions button{
- border:0;padding:10px;border-radius:6px;
- cursor:pointer;font-size:13px;
-}
-.details{background:#168fc9;color:white;flex:1}
-.favorite{background:#26364e;color:white}
-.favorite.saved{background:#a52e54}
-
-footer{
- text-align:center;padding:30px;color:#8995a8;
- border-top:1px solid #20283a;margin-top:30px;
-}
-.modal{
- display:none;position:fixed;inset:0;background:#000c;
- z-index:20;align-items:center;justify-content:center;padding:20px;
-}
-.modal-content{
- background:#111a2a;border:1px solid #33435b;
- padding:25px;border-radius:12px;max-width:550px;width:100%;
- max-height:85vh;overflow:auto;
-}
-.modal-content img{width:100%;border-radius:8px;margin:15px 0}
-.modal-content p{color:#c2cada;line-height:1.7;margin:10px 0}
-.close{
- float:right;background:#26364e;color:white;border:0;
- padding:8px 13px;border-radius:6px;cursor:pointer;
-}
-
-@media(max-width:600px){
- header{padding:17px 5%;flex-direction:column;gap:15px}
- nav a{margin:0 7px}
- .hero{padding:65px 6%;min-height:330px}
- .hero h1{font-size:34px}
- section{padding:35px 5%}
- .games{grid-template-columns:1fr}
- .game img{height:190px}
-}
+@media(max-width:420px){.logo{font-size:22px}.games{grid-template-columns:1fr 1fr}.game-image{height:112px}.stats{gap:18px}}
 </style>
 </head>
-
 <body>
 
-<header>
- <div class="logo">VortPlayX</div>
- <nav>
-  <a href="#">მთავარი</a>
-  <a href="#games">თამაშები</a>
-  <a href="#about">ჩვენ შესახებ</a>
- </nav>
+<div class="topbar">
+<header class="header container">
+<a class="logo" href="#">VORTPLAY<span>X</span></a>
+<nav class="nav">
+<a href="#">მთავარი</a>
+<a href="#games">თამაშები</a>
+<a href="#about">ჩვენ შესახებ</a>
+<a href="#contact">დაგვიკავშირდი</a>
+</nav>
+<div class="header-actions">
+<button class="icon-btn hidden" id="profileButton" onclick="openProfile()" title="პროფილი">♙</button>
+<button class="auth-btn primary" id="authButton" onclick="openAuth()">შესვლა</button>
+</div>
 </header>
-
-<div class="hero">
- <h1>ENTER THE GAMING WORLD</h1>
- <p>აღმოაჩინე თამაშები ერთ სივრცეში.</p>
- <a class="main-btn" href="#games">თამაშების ნახვა</a>
 </div>
 
-<section id="games">
- <h2 class="section-title">აღმოაჩინე თამაშები</h2>
-
- <div class="toolbar">
-  <input id="search" type="text" placeholder="მოძებნე თამაში...">
-  <button class="fav-filter" onclick="showFavorites(this)">♥ Favorites</button>
- </div>
-
- <div class="filters">
-  <button class="active" onclick="filterGames('All',this)">ყველა</button>
-  <button onclick="filterGames('PC',this)">PC</button>
-  <button onclick="filterGames('Android',this)">Android</button>
-  <button onclick="filterGames('iOS',this)">iPhone</button>
-  <button onclick="filterGames('Racing',this)">Racing</button>
-  <button onclick="filterGames('Action',this)">Action</button>
- </div>
-
- <div class="games" id="gamesList"></div>
+<main>
+<section class="hero">
+<div class="container hero-content">
+<div class="eyebrow">YOUR NEXT GAME STARTS HERE</div>
+<h1>ENTER THE<br><span>GAMING WORLD</span></h1>
+<p>აღმოაჩინე საინტერესო თამაშები ერთ სივრცეში. აირჩიე პლატფორმა, გაეცანი თამაშის ინფორმაციას და გადადი ჩამოტვირთვის ოფიციალურ გვერდზე.</p>
+<a class="btn" href="#games">თამაშების ნახვა →</a>
+<div class="stats">
+<div><strong id="gameCount">10+</strong>თამაშების ჩანაწერი</div>
+<div><strong>PC · MOBILE</strong>სხვადასხვა პლატფორმა</div>
+</div>
+</div>
 </section>
 
-<section id="about">
- <h2 class="section-title">VortPlayX</h2>
- <p style="color:#aeb9ca;line-height:1.8">
- VortPlayX არის Gaming პლატფორმა, სადაც შეგიძლია აღმოაჩინო
- სხვადასხვა თამაშები, გაეცნო მათ ინფორმაციას და გადახვიდე
- ოფიციალურ ჩამოტვირთვის გვერდებზე.
- </p>
+<section class="section container">
+<div class="section-head">
+<div><div class="kicker">DISCOVER</div><h2 class="section-title">რჩეული თამაშები</h2><p class="section-sub">აღმოაჩინე შენი შემდეგი თამაში</p></div>
+</div>
+<div class="featured">
+<a class="feature-card" href="#games">
+<img src="forza.jpg" alt="Forza Horizon 5">
+<div class="feature-overlay"><span class="tag">FEATURED · PC</span><h3>Forza Horizon 5</h3><span style="font-size:12px;color:#c5d1e0">გახსენი თამაშების კატალოგი →</span></div>
+</a>
+<a class="feature-card" href="#games">
+<img src="onepiece.jpg" alt="One Piece">
+<div class="feature-overlay"><span class="tag">ACTION · MOBILE</span><h3>Anime adventures</h3><span style="font-size:12px;color:#c5d1e0">იპოვე მობილური თამაშები →</span></div>
+</a>
+</div>
 </section>
 
-<footer>© 2026 VortPlayX — Gaming Store</footer>
+<section class="section container" id="games">
+<div class="section-head">
+<div><div class="kicker">GAME LIBRARY</div><h2 class="section-title">თამაშების კატალოგი</h2><p class="section-sub">მოძებნე და გაფილტრე თამაშები პლატფორმის მიხედვით</p></div>
+</div>
+<div class="category-strip" id="filters">
+<button class="category active" onclick="filterGames('All',this)">ყველა</button>
+<button class="category" onclick="filterGames('PC',this)">PC</button>
+<button class="category" onclick="filterGames('Android',this)">Android</button>
+<button class="category" onclick="filterGames('iOS',this)">iPhone</button>
+<button class="category" onclick="filterGames('Racing',this)">Racing</button>
+<button class="category" onclick="filterGames('Action',this)">Action</button>
+<button class="category" onclick="showFavorites(this)">♥ Favorites</button>
+</div>
+<div class="toolbar">
+<div class="search-wrap"><span>⌕</span><input class="search" id="search" type="search" placeholder="მოძებნე თამაში..."></div>
+</div>
+<div class="games" id="gamesList"></div>
+</section>
 
-<div class="modal" id="gameModal" onclick="if(event.target===this)closeModal()">
- <div class="modal-content">
-  <button class="close" onclick="closeModal()">დახურვა ✕</button>
-  <div id="modalBody"></div>
- </div>
+<section class="section container" id="about">
+<div class="about">
+<div>
+<div class="kicker">ABOUT VORTPLAYX</div>
+<h2 class="section-title">თამაშები ერთ სივრცეში</h2>
+<p style="margin-top:12px">VortPlayX არის Gaming პლატფორმა, სადაც შეგიძლია აღმოაჩინო სხვადასხვა თამაშები, გაეცნო მათ ინფორმაციას, ნახო ვერსია და გადახვიდე ოფიციალურ ჩამოტვირთვის გვერდებზე. პლატფორმა შექმნილია მოთამაშეებისთვის.</p>
+</div>
+<div class="about-points">
+<div class="point"><b>PC GAMES</b>კომპიუტერის თამაშები</div>
+<div class="point"><b>MOBILE</b>Android და iPhone</div>
+<div class="point"><b>DISCOVER</b>თამაშების ძებნა</div>
+<div class="point"><b>FAVORITES</b>რჩეული თამაშები</div>
+</div>
+</div>
+</section>
+
+<section class="section container" id="contact">
+<div class="contact-section">
+<div class="contact-grid">
+<div class="contact-copy">
+<div class="kicker">SUPPORT CENTER</div>
+<h2 class="section-title">დაგვიკავშირდი</h2>
+<p>თუ თამაშთან, ჩამოტვირთვის ბმულთან ან საიტთან პრობლემა შეგექმნა, მოგვწერე. შეგიძლია სქრინშოტიც დაურთო, რომ პრობლემა უკეთ გავიგოთ.</p>
+<p><b style="color:#55d7ff">ელფოსტა:</b> lashamelikishvili65@gmail.com</p>
+<p class="form-note">გთხოვ, არ გამოგზავნო პაროლები ან პირადი/საბანკო ინფორმაცია.</p>
 </div>
 
+<form class="contact-form" id="contactForm"
+action="https://formsubmit.co/lashamelikishvili65@gmail.com"
+method="POST" enctype="multipart/form-data">
+
+<input type="hidden" name="_subject" value="VortPlayX — მომხმარებლის შეტყობინება">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="true">
+
+<div class="form-field">
+<label for="contactName">სახელი (არასავალდებულო)</label>
+<input id="contactName" name="სახელი" type="text" maxlength="60" placeholder="შენი სახელი">
+</div>
+
+<div class="form-field">
+<label for="contactEmail">ელფოსტა პასუხისთვის</label>
+<input id="contactEmail" name="ელფოსტა" type="email" maxlength="120" required placeholder="name@example.com">
+</div>
+
+<div class="form-field">
+<label for="contactGame">თამაშის სახელი (არასავალდებულო)</label>
+<input id="contactGame" name="თამაშის სახელი" type="text" maxlength="100" placeholder="რომელ თამაშზეა პრობლემა?">
+</div>
+
+<div class="form-field">
+<label for="contactMessage">პრობლემის აღწერა</label>
+<textarea id="contactMessage" name="შეტყობინება" required maxlength="3000" placeholder="მოგვიყევი რა პრობლემა შეგექმნა..."></textarea>
+</div>
+
+<div class="form-field upload-box">
+<label for="contactImage">სქრინშოტის ან სურათის ატვირთვა</label>
+<input id="contactImage" name="attachment" type="file" accept="image/*">
+<div class="upload-hint">ატვირთე ერთი სურათი, მაქსიმუმ 10 MB.</div>
+<img id="imagePreview" alt="ატვირთული სურათის წინასწარი ნახვა">
+</div>
+
+<button class="btn" id="contactSubmit" type="submit" style="width:100%">შეტყობინების გაგზავნა →</button>
+<div class="form-note" aria-live="polite">პირველ გამოყენებაზე FormSubmit გამოგიგზავნის დამადასტურებელ წერილს. დაადასტურე ელფოსტა, რომ ფორმამ შეტყობინებების მიღება შეძლოს.</div>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footer-inner">
+<span>© 2026 VortPlayX — Gaming World</span>
+<span>თამაშების ინფორმაცია და ოფიციალური ბმულები</span>
+</div>
+</footer>
+
+<div class="modal" id="gameModal" onclick="if(event.target===this)closeModal('gameModal')">
+<div class="modal-box">
+<div class="modal-top"><h2 id="gameModalTitle">თამაშის დეტალები</h2><button class="close" onclick="closeModal('gameModal')">✕</button></div>
+<div id="modalBody"></div>
+</div>
+</div>
+
+<div class="modal" id="authModal" onclick="if(event.target===this)closeModal('authModal')">
+<div class="modal-box">
+<div class="modal-top"><h2 id="authTitle">Google-ით შესვლა</h2><button class="close" onclick="closeModal('authModal')">✕</button></div>
+<div style="text-align:center;padding:8px 0 4px">
+<p style="color:#c0cada;line-height:1.6;font-size:13px;margin:0 0 18px">VortPlayX-ზე შესასვლელად გამოიყენე შენი Google ანგარიში.</p>
+<button class="google-auth-btn" id="googleAuthButton" type="button" onclick="signInWithGoogle()">
+<span class="google-g">G</span>
+<span>გაგრძელება Google-ით</span>
+</button>
+<div id="authMessage" aria-live="polite"></div>
+</div>
+<p class="form-note">რეგისტრაცია და შესვლა ხდება Google-ის უსაფრთხო ავტორიზაციით. VortPlayX არ ითხოვს შენს Google-ის პაროლს.</p>
+</div>
+</div>
+
+<div class="modal" id="profileModal" onclick="if(event.target===this)closeModal('profileModal')">
+<div class="modal-box">
+<div class="modal-top"><h2>ჩემი პროფილი</h2><button class="close" onclick="closeModal('profileModal')">✕</button></div>
+<div id="profileContent"></div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const games = [
- {
-  name:"Block Blast",
-  image:"blockblast.jpg",
-  category:"Android",
-  genre:"Puzzle",
-  version:"ინფორმაცია მალე",
-  updated:"ინფორმაცია მალე",
-  description:"სახალისო თავსატეხი, სადაც ბლოკები სწორად უნდა განათავსო.",
-  link:"https://play.google.com/store/search?q=Block%20Blast&c=apps"
- },
- {
-  name:"Minecraft PC",
-  image:"minecraft.jpg",
-  category:"PC",
-  genre:"Sandbox",
-  version:"26.4.1",
-  updated:"17.12.2026",
-  description:"Minecraft Java Edition — PC ვერსია.",
-  link:"https://www.minecraft.net/"
- },
- {
-  name:"Minecraft Android",
-  image:"minecraft.jpg",
-  category:"Android",
-  genre:"Sandbox",
-  version:"26.71",
-  updated:"14.12.2026",
-  description:"Minecraft Bedrock Edition — Android ვერსია.",
-  link:"https://play.google.com/store/apps/details?id=com.mojang.minecraftpe"
- },
- {
-  name:"Car Parking Multiplayer 2",
-  image:"carparking2.jpg",
-  category:"Android",
-  genre:"Racing",
-  version:"ინფორმაცია მალე",
-  updated:"ინფორმაცია მალე",
-  description:"მანქანების მართვა, პარკინგი და ონლაინ თამაში.",
-  link:"https://play.google.com/store/search?q=Car%20Parking%20Multiplayer%202&c=apps"
- },
- {
-  name:"Forza Horizon 5",
-  image:"forza.jpg",
-  category:"PC",
-  genre:"Racing",
-  version:"3.688.317.0 (Microsoft Store)",
-  updated:"02.12.2026",
-  description:"ღია სამყაროს სარბოლო თამაში უამრავი ავტომობილით.",
-  link:"https://store.steampowered.com/app/1551360/"
- },
- {
-  name:"GTA V",
-  image:"gta.jpg",
-  category:"PC",
-  genre:"Action",
-  version:"ინფორმაცია მალე",
-  updated:"ინფორმაცია მალე",
-  description:"ღია სამყაროს სათავგადასავლო თამაში.",
-  link:"https://store.steampowered.com/app/3240220/"
- },
- {
-  name:"Need for Speed",
-  image:"nfs.jpg",
-  category:"PC",
-  genre:"Racing",
-  version:"ინფორმაცია მალე",
-  updated:"ინფორმაცია მალე",
-  description:"სარბოლო თამაში სწრაფი მანქანებით.",
-  link:"https://store.steampowered.com/search/?term=Need+for+Speed"
- },
- {
-  name:"One Piece Fighting Path MOD",
-  image:"onepiece.jpg",
-  category:"Android",
-  genre:"Action",
-  version:"MOD",
-  updated:"ინფორმაცია მალე",
-  description:"One Piece-ის სამყაროზე დაფუძნებული საბრძოლო თამაში Android-ისთვის. არაოფიციალური MOD ვერსია.",
-  link:"https://drive.usercontent.google.com/download?id=1qdzDhpUCjhFmImd-P9evloL3UNA38dRs&export",
-  mod:true
- },
-
- // iPhone თამაშები ქვემოთ
-
- {
-  name:"Minecraft iPhone",
-  image:"minecraft.jpg",
-  category:"iOS",
-  genre:"Sandbox",
-  version:"iPhone",
-  updated:"App Store",
-  description:"Minecraft — ბლოკების სამყარო iPhone-ისთვის.",
-  link:"https://apps.apple.com/app/id479516143"
- },
- {
-  name:"Car Parking Multiplayer 2 iPhone",
-  image:"carparking2.jpg",
-  category:"iOS",
-  genre:"Racing",
-  version:"iPhone",
-  updated:"App Store",
-  description:"Car Parking Multiplayer 2 — iPhone ვერსია.",
-  link:"https://apps.apple.com/app/id6514315118"
- }
+{name:"Block Blast",image:"blockblast.jpg",category:"Android",genre:"Puzzle",version:"ინფორმაცია მალე",updated:"ინფორმაცია მალე",description:"სახალისო თავსატეხი, სადაც ბლოკები სწორად უნდა განათავსო.",link:"https://play.google.com/store/search?q=Block%20Blast&c=apps"},
+{name:"Minecraft PC",image:"minecraft.jpg",category:"PC",genre:"Sandbox",version:"26.4.1",updated:"17.12.2026",description:"Minecraft Java Edition — PC ვერსია.",link:"https://www.minecraft.net/"},
+{name:"Minecraft Android",image:"minecraft.jpg",category:"Android",genre:"Sandbox",version:"26.71",updated:"14.12.2026",description:"Minecraft Bedrock Edition — Android ვერსია.",link:"https://play.google.com/store/apps/details?id=com.mojang.minecraftpe"},
+{name:"Car Parking Multiplayer 2",image:"carparking2.jpg",category:"Android",genre:"Racing",version:"ინფორმაცია მალე",updated:"ინფორმაცია მალე",description:"მანქანების მართვა, პარკინგი და ონლაინ თამაში.",link:"https://play.google.com/store/search?q=Car%20Parking%20Multiplayer%202&c=apps"},
+{name:"Forza Horizon 5",image:"forza.jpg",category:"PC",genre:"Racing",version:"3.688.317.0",updated:"02.12.2026",description:"ღია სამყაროს სარბოლო თამაში უამრავი ავტომობილით.",link:"https://store.steampowered.com/app/1551360/"},
+{name:"GTA V",image:"gta.jpg",category:"PC",genre:"Action",version:"ინფორმაცია მალე",updated:"ინფორმაცია მალე",description:"ღია სამყაროს სათავგადასავლო თამაში.",link:"https://store.steampowered.com/app/3240220/"},
+{name:"Need for Speed",image:"nfs.jpg",category:"PC",genre:"Racing",version:"ინფორმაცია მალე",updated:"ინფორმაცია მალე",description:"სარბოლო თამაში სწრაფი მანქანებით.",link:"https://store.steampowered.com/search/?term=Need+for+Speed"},
+{name:"One Piece Fighting Path MOD",image:"onepiece.jpg",category:"Android",genre:"Action",version:"MOD",updated:"ინფორმაცია მალე",description:"One Piece-ის სამყაროზე დაფუძნებული საბრძოლო თამაში Android-ისთვის. არაოფიციალური MOD ვერსია.",link:"https://drive.usercontent.google.com/download?id=1qdzDhpUCjhFmImd-P9evloL3UNA38dRs&export",mod:true},
+{name:"Minecraft iPhone",image:"minecraft.jpg",category:"iOS",genre:"Sandbox",version:"iPhone",updated:"App Store",description:"Minecraft — ბლოკების სამყარო iPhone-ისთვის.",link:"https://apps.apple.com/app/id479516143"},
+{name:"Car Parking Multiplayer 2 iPhone",image:"carparking2.jpg",category:"iOS",genre:"Racing",version:"iPhone",updated:"App Store",description:"Car Parking Multiplayer 2 — iPhone ვერსია.",link:"https://apps.apple.com/app/id6514315118"}
 ];
 
 let favorites=[];
 try{
- favorites=JSON.parse(localStorage.getItem("vortFavorites")||"[]");
- if(!Array.isArray(favorites)) favorites=[];
-}catch(e){
- favorites=[];
-}
+favorites=JSON.parse(localStorage.getItem("vortFavorites")||"[]");
+if(!Array.isArray(favorites))favorites=[];
+}catch(e){favorites=[];}
 
 let currentCategory="All";
 let favoritesOnly=false;
+let supabaseClient=null;
+let currentUser=null;
+
+const SUPABASE_URL="შენი_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY="შენი_SUPABASE_ANON_PUBLIC_KEY";
+
+if(
+window.supabase &&
+SUPABASE_URL.startsWith("https://") &&
+!SUPABASE_URL.includes("შენი_") &&
+!SUPABASE_ANON_KEY.includes("შენი_")
+){
+supabaseClient=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_ANON_KEY
+);
+checkSession();
+}
 
 function renderGames(){
- const search=document.getElementById("search").value.toLowerCase();
- const list=document.getElementById("gamesList");
- list.innerHTML="";
+const search=document.getElementById("search").value.trim().toLowerCase();
+const list=document.getElementById("gamesList");
+list.innerHTML="";
 
- const filtered=games.filter(game=>{
-  return game.name.toLowerCase().includes(search) &&
-   (currentCategory==="All" ||
-    game.category===currentCategory ||
-    game.genre===currentCategory) &&
-   (!favoritesOnly || favorites.includes(game.name));
- });
+const filtered=games.filter(game=>
+(game.name+" "+game.description+" "+game.genre).toLowerCase().includes(search)&&
+(currentCategory==="All"||game.category===currentCategory||game.genre===currentCategory)&&
+(!favoritesOnly||favorites.includes(game.name))
+);
 
- if(filtered.length===0){
-  list.innerHTML="<p>თამაშები ვერ მოიძებნა.</p>";
-  return;
- }
+if(!filtered.length){
+list.innerHTML='<div class="empty">თამაშები ვერ მოიძებნა.</div>';
+return;
+}
 
- filtered.forEach(game=>{
-  const saved=favorites.includes(game.name);
-  const index=games.indexOf(game);
-  const platform=game.category==="iOS"?"iPhone":game.category;
+filtered.forEach(game=>{
+const saved=favorites.includes(game.name);
+const index=games.indexOf(game);
+const platform=game.category==="iOS"?"iPhone":game.category;
+const card=document.createElement("article");
+card.className="game";
 
-  list.innerHTML+=`
-   <div class="game">
-    <img src="${game.image}" alt="${game.name}"
-     onerror="this.style.display='none'">
-    <div class="game-info">
-     <h3>${game.name}</h3>
-     <p>${game.description}</p>
-     <div class="game-meta">
-      ${platform} · ${game.genre} · ვერსია: ${game.version}
-     </div>
-     <div class="card-actions">
-      <button class="details" onclick="showDetails(${index})">დეტალები</button>
-      <button class="favorite ${saved?'saved':''}"
-       onclick="toggleFavorite(${index})">${saved?'♥':'♡'}</button>
-     </div>
-    </div>
-   </div>`;
- });
+card.innerHTML=`
+<div class="game-image">
+<img src="${game.image}" alt="">
+<span class="platform">${platform}</span>
+</div>
+<div class="game-info">
+<h3></h3>
+<p></p>
+<div class="game-meta"></div>
+<div class="card-actions">
+<button class="details" type="button">დეტალები →</button>
+<button class="favorite ${saved?"saved":""}" type="button">${saved?"♥":"♡"}</button>
+</div>
+</div>`;
+
+card.querySelector("h3").textContent=game.name;
+card.querySelector(".game-info p").textContent=game.description;
+card.querySelector(".game-meta").textContent=game.genre+" · ვერსია: "+game.version;
+card.querySelector(".details").addEventListener("click",()=>showDetails(index));
+card.querySelector(".favorite").addEventListener("click",()=>toggleFavorite(index));
+list.appendChild(card);
+});
 }
 
 function filterGames(category,button){
- currentCategory=category;
- favoritesOnly=false;
-
- document.querySelectorAll(".filters button").forEach(b=>{
-  b.classList.remove("active");
- });
-
- document.querySelector(".fav-filter").classList.remove("active");
- button.classList.add("active");
- renderGames();
-}
-
-function toggleFavorite(index){
- const name=games[index].name;
-
- if(favorites.includes(name)){
-  favorites=favorites.filter(item=>item!==name);
- }else{
-  favorites.push(name);
- }
-
- try{
-  localStorage.setItem("vortFavorites",JSON.stringify(favorites));
- }catch(e){}
-
- renderGames();
+currentCategory=category;
+favoritesOnly=false;
+document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+renderGames();
 }
 
 function showFavorites(button){
- favoritesOnly=!favoritesOnly;
- currentCategory="All";
+favoritesOnly=!favoritesOnly;
+currentCategory="All";
+document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+button.classList.toggle("active",favoritesOnly);
+renderGames();
+}
 
- document.querySelectorAll(".filters button").forEach(b=>{
-  b.classList.remove("active");
- });
+function toggleFavorite(index){
+const name=games[index].name;
+favorites=favorites.includes(name)
+?favorites.filter(x=>x!==name)
+:[...favorites,name];
 
- button.classList.toggle("active",favoritesOnly);
+try{
+localStorage.setItem("vortFavorites",JSON.stringify(favorites));
+}catch(e){}
 
- if(!favoritesOnly){
-  document.querySelector(".filters button").classList.add("active");
- }
-
- renderGames();
+renderGames();
 }
 
 function showDetails(index){
- const game=games[index];
- const platform=game.category==="iOS"?"iPhone":game.category;
- const linkText=game.mod?"Google Drive — APK":
-  game.category==="iOS"?"App Store":
-  game.category==="Android"?"Google Play":"ოფიციალური გვერდი";
+const g=games[index];
+const platform=g.category==="iOS"?"iPhone":g.category;
+const linkText=g.category==="iOS"
+?"App Store"
+:g.category==="Android"
+?"Google Play"
+:"ოფიციალური გვერდი";
 
- document.getElementById("modalBody").innerHTML=`
-  <h2>${game.name}</h2>
-  <img src="${game.image}" alt="${game.name}">
-  <p>${game.description}</p>
-  <p><b>პლატფორმა:</b> ${platform}</p>
-  <p><b>კატეგორია:</b> ${game.genre}</p>
-  <p><b>ვერსია:</b> ${game.version}</p>
-  <p><b>ბოლო განახლება:</b> ${game.updated}</p>
-  <a class="main-btn" style="margin-top:12px"
-   href="${game.link}" target="_blank" rel="noopener noreferrer">
-   ${linkText}
-  </a>
-  ${game.mod?'<p>არაოფიციალური APK. ფაილის უსაფრთხოება დადასტურებული არ არის.</p>':''}
- `;
+document.getElementById("gameModalTitle").textContent=g.name;
+const body=document.getElementById("modalBody");
+body.innerHTML="";
 
- document.getElementById("gameModal").style.display="flex";
+const img=document.createElement("img");
+img.src=g.image;
+img.alt=g.name;
+body.appendChild(img);
+
+[
+g.description,
+"პლატფორმა: "+platform,
+"ჟანრი: "+g.genre,
+"ვერსია: "+g.version,
+"ბოლო განახლება: "+g.updated
+].forEach(t=>{
+const p=document.createElement("p");
+p.textContent=t;
+body.appendChild(p);
+});
+
+const a=document.createElement("a");
+a.className="btn";
+a.href=g.link;
+a.target="_blank";
+a.rel="noopener noreferrer";
+a.textContent=linkText;
+body.appendChild(a);
+
+if(g.mod){
+const note=document.createElement("p");
+note.textContent="ეს არაოფიციალური MOD ბმულია. მისი უსაფრთხოება და უფლებამოსილება დადასტურებული არ არის.";
+body.appendChild(note);
 }
 
-function closeModal(){
- document.getElementById("gameModal").style.display="none";
+openModal("gameModal");
 }
+
+function openModal(id){
+document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id){
+document.getElementById(id).classList.remove("show");
+}
+
+function openAuth(){
+document.getElementById("authTitle").textContent="Google-ით შესვლა";
+document.getElementById("authMessage").textContent="";
+openModal("authModal");
+}
+
+function setAuthMessage(message,type="error"){
+const el=document.getElementById("authMessage");
+el.className=type==="success"?"form-success":"form-error";
+el.textContent=message;
+}
+
+async function signInWithGoogle(){
+
+if(!supabaseClient){
+setAuthMessage("ჯერ Supabase-ის Project URL და anon public key უნდა ჩასვა კოდში.");
+return;
+}
+
+const button=document.getElementById("googleAuthButton");
+button.disabled=true;
+button.querySelector("span:last-child").textContent="გადამისამართება...";
+
+try{
+const {error}=await supabaseClient.auth.signInWithOAuth({
+provider:"google",
+options:{
+redirectTo:window.location.origin+window.location.pathname
+}
+});
+
+if(error)throw error;
+
+}catch(err){
+setAuthMessage(err.message||"Google-ით შესვლა ვერ მოხერხდა. სცადე თავიდან.");
+button.disabled=false;
+button.querySelector("span:last-child").textContent="გაგრძელება Google-ით";
+}
+}
+
+async function checkSession(){
+try{
+const {data}=await supabaseClient.auth.getSession();
+currentUser=data.session?.user||null;
+updateHeader();
+
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+currentUser=session?.user||null;
+updateHeader();
+});
+
+}catch(e){
+console.error(e);
+}
+}
+
+function updateHeader(){
+const btn=document.getElementById("authButton");
+btn.textContent=currentUser?"პროფილი":"შესვლა";
+btn.onclick=currentUser?openProfile:openAuth;
+
+document.getElementById("profileButton").classList.toggle("hidden",!currentUser);
+}
+
+function openProfile(){
+if(!currentUser){
+openAuth();
+return;
+}
+
+const metadata=currentUser.user_metadata||{};
+const name=metadata.full_name||metadata.name||metadata.display_name||"Gamer";
+const picture=metadata.avatar_url||metadata.picture||"";
+
+const content=document.getElementById("profileContent");
+content.innerHTML="";
+
+const row=document.createElement("div");
+row.className="profile-row";
+
+const avatar=document.createElement("div");
+avatar.className="avatar";
+
+if(picture){
+const img=document.createElement("img");
+img.src=picture;
+img.alt="პროფილის ფოტო";
+img.style.cssText="width:42px;height:42px;border-radius:50%;object-fit:cover;margin:0";
+avatar.replaceWith(img);
+}else{
+avatar.textContent=(name[0]||"G").toUpperCase();
+}
+
+const info=document.createElement("div");
+const strong=document.createElement("b");
+strong.textContent=name;
+
+const email=document.createElement("p");
+email.textContent=currentUser.email||"";
+email.style.cssText="color:#9eacc1;font-size:12px;margin-top:5px";
+
+info.append(strong,email);
+row.append(avatar,info);
+content.appendChild(row);
+
+const out=document.createElement("button");
+out.className="btn";
+out.textContent="ანგარიშიდან გამოსვლა";
+
+out.onclick=async()=>{
+const {error}=await supabaseClient.auth.signOut();
+
+if(error){
+alert(error.message);
+return;
+}
+
+currentUser=null;
+updateHeader();
+closeModal("profileModal");
+};
+
+content.appendChild(out);
+openModal("profileModal");
+}
+
+const contactImage=document.getElementById("contactImage");
+const imagePreview=document.getElementById("imagePreview");
+
+contactImage.addEventListener("change",()=>{
+const file=contactImage.files&&contactImage.files[0];
+
+imagePreview.style.display="none";
+imagePreview.removeAttribute("src");
+
+if(!file)return;
+
+if(!file.type.startsWith("image/")){
+alert("გთხოვ, აირჩიე სურათის ფაილი.");
+contactImage.value="";
+return;
+}
+
+if(file.size>10*1024*1024){
+alert("სურათი 10 MB-ზე დიდი არ უნდა იყოს.");
+contactImage.value="";
+return;
+}
+
+imagePreview.src=URL.createObjectURL(file);
+imagePreview.style.display="block";
+});
+
+document.getElementById("contactForm").addEventListener("submit",e=>{
+const file=contactImage.files&&contactImage.files[0];
+
+if(file&&(!file.type.startsWith("image/")||file.size>10*1024*1024)){
+e.preventDefault();
+alert("ატვირთე სურათი, რომლის ზომაც 10 MB-ს არ აღემატება.");
+return;
+}
+
+const button=document.getElementById("contactSubmit");
+button.disabled=true;
+button.textContent="იგზავნება...";
+});
 
 document.getElementById("search").addEventListener("input",renderGames);
 
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape") closeModal();
+if(e.key==="Escape"){
+document.querySelectorAll(".modal.show").forEach(m=>m.classList.remove("show"));
+}
 });
 
+document.getElementById("gameCount").textContent=games.length;
+updateHeader();
 renderGames();
 </script>
-
 </body>
 </html>
