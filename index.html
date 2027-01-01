@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090e1b">
 <title>VortPlayX | Gaming World</title>
+<meta name="description" content="VortPlayX: თამაშები PC-ის, Android-ისა და iPhone-ისთვის, ინფორმაცია და ოფიციალური ბმულები.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VortPlayX | Gaming World">
+<meta property="og:description" content="აღმოაჩინე თამაშები PC-ის, Android-ისა და iPhone-ისთვის.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2320b8f3'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='900' text-anchor='middle' fill='white'%3EV%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#080d18;--panel:#111b2d;--panel2:#17243a;--line:#263750;--text:#f4f7fc;--muted:#9eacc1;--blue:#20b8f3;--cyan:#55d7ff;--purple:#7c5cff}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -73,6 +78,7 @@ a{color:inherit;text-decoration:none}
 .about-points{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .point{background:#17243a;border:1px solid #293b55;padding:14px;border-radius:9px;font-size:12px;color:#d8e2ef}
 .point b{display:block;color:var(--cyan);font-size:15px;margin-bottom:5px}
+.link-btn{background:none;border:0;color:var(--cyan);cursor:pointer;font:inherit;text-decoration:underline}
 footer{border-top:1px solid #202e43;padding:28px 0;color:#8190a6;font-size:12px;margin-top:25px}
 .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .modal{display:none;position:fixed;inset:0;z-index:50;background:#020611d9;backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px}
@@ -130,8 +136,7 @@ footer{border-top:1px solid #202e43;padding:28px 0;color:#8190a6;font-size:12px;
 <a href="#contact">დაგვიკავშირდი</a>
 </nav>
 <div class="header-actions">
-<button class="icon-btn hidden" id="profileButton" onclick="openProfile()" title="პროფილი">♙</button>
-<button class="auth-btn primary" id="authButton" onclick="openAuth()">შესვლა</button>
+<button class="auth-btn primary hidden" id="authButton" onclick="openAuth()">შესვლა</button>
 </div>
 </header>
 </div>
@@ -144,7 +149,7 @@ footer{border-top:1px solid #202e43;padding:28px 0;color:#8190a6;font-size:12px;
 <p>აღმოაჩინე საინტერესო თამაშები ერთ სივრცეში. აირჩიე პლატფორმა, გაეცანი თამაშის ინფორმაციას და გადადი ჩამოტვირთვის ოფიციალურ გვერდზე.</p>
 <a class="btn" href="#games">თამაშების ნახვა →</a>
 <div class="stats">
-<div><strong id="gameCount">10+</strong>თამაშების ჩანაწერი</div>
+<div><strong id="gameCount">9</strong>თამაშების ჩანაწერი</div>
 <div><strong>PC · MOBILE</strong>სხვადასხვა პლატფორმა</div>
 </div>
 </div>
@@ -156,12 +161,12 @@ footer{border-top:1px solid #202e43;padding:28px 0;color:#8190a6;font-size:12px;
 </div>
 <div class="featured">
 <a class="feature-card" href="#games">
-<img src="forza.jpg" alt="Forza Horizon 5">
+<img src="forza.jpg" loading="lazy" alt="Forza Horizon 5">
 <div class="feature-overlay"><span class="tag">FEATURED · PC</span><h3>Forza Horizon 5</h3><span style="font-size:12px;color:#c5d1e0">გახსენი თამაშების კატალოგი →</span></div>
 </a>
 <a class="feature-card" href="#games">
-<img src="onepiece.jpg" alt="One Piece">
-<div class="feature-overlay"><span class="tag">ACTION · MOBILE</span><h3>Anime adventures</h3><span style="font-size:12px;color:#c5d1e0">იპოვე მობილური თამაშები →</span></div>
+<img src="minecraft.jpg" loading="lazy" alt="Minecraft">
+<div class="feature-overlay"><span class="tag">ANDROID · iPHONE</span><h3>მობილური თამაშები</h3><span style="font-size:12px;color:#c5d1e0">იპოვე მობილური თამაშები →</span></div>
 </a>
 </div>
 </section>
@@ -248,7 +253,6 @@ method="POST" enctype="multipart/form-data">
 </div>
 
 <button class="btn" id="contactSubmit" type="submit" style="width:100%">შეტყობინების გაგზავნა →</button>
-<div class="form-note" aria-live="polite">პირველ გამოყენებაზე FormSubmit გამოგიგზავნის დამადასტურებელ წერილს. დაადასტურე ელფოსტა, რომ ფორმამ შეტყობინებების მიღება შეძლოს.</div>
 </form>
 </div>
 </div>
@@ -257,8 +261,8 @@ method="POST" enctype="multipart/form-data">
 
 <footer>
 <div class="container footer-inner">
-<span>© 2026 VortPlayX — Gaming World</span>
-<span>თამაშების ინფორმაცია და ოფიციალური ბმულები</span>
+<span>© <span id="year">2027</span> VortPlayX — Gaming World</span>
+<span>თამაშების ინფორმაცია და ოფიციალური ბმულები · <button type="button" class="link-btn" onclick="openModal('privacyModal')">კონფიდენციალურობა</button></span>
 </div>
 </footer>
 
@@ -291,6 +295,16 @@ method="POST" enctype="multipart/form-data">
 </div>
 </div>
 
+<div class="modal" id="privacyModal" onclick="if(event.target===this)closeModal('privacyModal')">
+<div class="modal-box" role="dialog" aria-modal="true" aria-label="კონფიდენციალურობა">
+<div class="modal-top"><h2>კონფიდენციალურობა</h2><button class="close" aria-label="დახურვა" onclick="closeModal('privacyModal')">✕</button></div>
+<p>საკონტაქტო ფორმით გამოგზავნილი სახელი, ელფოსტა, შეტყობინება და სურათი გადაიცემა FormSubmit სერვისის მეშვეობით და გამოიყენება მხოლოდ თქვენთვის პასუხის გასაცემად.</p>
+<p>რჩეული თამაშები ინახება მხოლოდ თქვენს ბრაუზერში.</p>
+<p>Google-ით შესვლის ჩართვის შემთხვევაში ავტორიზაციისთვის გამოიყენება Supabase, საიტი კი მიიღებს თქვენს სახელს, ელფოსტას და პროფილის ფოტოს.</p>
+<p>მონაცემების წასაშლელად მოგვწერეთ საკონტაქტო ფორმით.</p>
+</div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const games = [
@@ -301,11 +315,11 @@ const games = [
 {name:"Forza Horizon 5",image:"forza.jpg",category:"PC",genre:"Racing",version:"3.688.317.0",updated:"02.12.2026",description:"ღია სამყაროს სარბოლო თამაში უამრავი ავტომობილით.",link:"https://store.steampowered.com/app/1551360/"},
 {name:"GTA V",image:"gta.jpg",category:"PC",genre:"Action",version:"ინფორმაცია მალე",updated:"ინფორმაცია მალე",description:"ღია სამყაროს სათავგადასავლო თამაში.",link:"https://store.steampowered.com/app/3240220/"},
 {name:"Need for Speed",image:"nfs.jpg",category:"PC",genre:"Racing",version:"ინფორმაცია მალე",updated:"ინფორმაცია მალე",description:"სარბოლო თამაში სწრაფი მანქანებით.",link:"https://store.steampowered.com/search/?term=Need+for+Speed"},
-{name:"One Piece Fighting Path MOD",image:"onepiece.jpg",category:"Android",genre:"Action",version:"MOD",updated:"ინფორმაცია მალე",description:"One Piece-ის სამყაროზე დაფუძნებული საბრძოლო თამაში Android-ისთვის. არაოფიციალური MOD ვერსია.",link:"https://drive.usercontent.google.com/download?id=1qdzDhpUCjhFmImd-P9evloL3UNA38dRs&export",mod:true},
 {name:"Minecraft iPhone",image:"minecraft.jpg",category:"iOS",genre:"Sandbox",version:"iPhone",updated:"App Store",description:"Minecraft — ბლოკების სამყარო iPhone-ისთვის.",link:"https://apps.apple.com/app/id479516143"},
 {name:"Car Parking Multiplayer 2 iPhone",image:"carparking2.jpg",category:"iOS",genre:"Racing",version:"iPhone",updated:"App Store",description:"Car Parking Multiplayer 2 — iPhone ვერსია.",link:"https://apps.apple.com/app/id6514315118"}
 ];
 
+const UNKNOWN="ინფორმაცია მალე";
 let favorites=[];
 try{
 favorites=JSON.parse(localStorage.getItem("vortFavorites")||"[]");
@@ -358,7 +372,7 @@ card.className="game";
 
 card.innerHTML=`
 <div class="game-image">
-<img src="${game.image}" alt="">
+<img src="${game.image}" alt="" loading="lazy">
 <span class="platform">${platform}</span>
 </div>
 <div class="game-info">
@@ -373,7 +387,8 @@ card.innerHTML=`
 
 card.querySelector("h3").textContent=game.name;
 card.querySelector(".game-info p").textContent=game.description;
-card.querySelector(".game-meta").textContent=game.genre+" · ვერსია: "+game.version;
+card.querySelector(".game-meta").textContent=game.genre+(game.version===UNKNOWN?"":" · ვერსია: "+game.version);
+card.querySelector(".favorite").setAttribute("aria-label",(saved?"ფავორიტებიდან ამოღება: ":"ფავორიტებში დამატება: ")+game.name);
 card.querySelector(".details").addEventListener("click",()=>showDetails(index));
 card.querySelector(".favorite").addEventListener("click",()=>toggleFavorite(index));
 list.appendChild(card);
@@ -392,7 +407,7 @@ function showFavorites(button){
 favoritesOnly=!favoritesOnly;
 currentCategory="All";
 document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
-button.classList.toggle("active",favoritesOnly);
+(favoritesOnly?button:document.querySelector(".category")).classList.add("active");
 renderGames();
 }
 
@@ -433,7 +448,7 @@ g.description,
 "ჟანრი: "+g.genre,
 "ვერსია: "+g.version,
 "ბოლო განახლება: "+g.updated
-].forEach(t=>{
+].filter(t=>!t.endsWith(UNKNOWN)).forEach(t=>{
 const p=document.createElement("p");
 p.textContent=t;
 body.appendChild(p);
@@ -446,12 +461,6 @@ a.target="_blank";
 a.rel="noopener noreferrer";
 a.textContent=linkText;
 body.appendChild(a);
-
-if(g.mod){
-const note=document.createElement("p");
-note.textContent="ეს არაოფიციალური MOD ბმულია. მისი უსაფრთხოება და უფლებამოსილება დადასტურებული არ არის.";
-body.appendChild(note);
-}
 
 openModal("gameModal");
 }
@@ -524,8 +533,7 @@ function updateHeader(){
 const btn=document.getElementById("authButton");
 btn.textContent=currentUser?"პროფილი":"შესვლა";
 btn.onclick=currentUser?openProfile:openAuth;
-
-document.getElementById("profileButton").classList.toggle("hidden",!currentUser);
+btn.classList.toggle("hidden",!supabaseClient);
 }
 
 function openProfile(){
@@ -551,8 +559,8 @@ if(picture){
 const img=document.createElement("img");
 img.src=picture;
 img.alt="პროფილის ფოტო";
-img.style.cssText="width:42px;height:42px;border-radius:50%;object-fit:cover;margin:0";
-avatar.replaceWith(img);
+img.style.cssText="width:100%;height:100%;border-radius:50%;object-fit:cover;margin:0";
+avatar.appendChild(img);
 }else{
 avatar.textContent=(name[0]||"G").toUpperCase();
 }
@@ -639,6 +647,13 @@ document.querySelectorAll(".modal.show").forEach(m=>m.classList.remove("show"));
 }
 });
 
+window.addEventListener("pageshow",()=>{
+const button=document.getElementById("contactSubmit");
+button.disabled=false;
+button.textContent="შეტყობინების გაგზავნა →";
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
 document.getElementById("gameCount").textContent=games.length;
 updateHeader();
 renderGames();
