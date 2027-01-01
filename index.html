@@ -3,125 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090e1b">
+<meta name="theme-color" content="#0f1115">
 <title>VortPlayX | Gaming World</title>
 <meta name="description" content="VortPlayX: თამაშები PC-ის, Android-ისა და iPhone-ისთვის, ინფორმაცია და ოფიციალური ბმულები.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="VortPlayX | Gaming World">
 <meta property="og:description" content="აღმოაჩინე თამაშები PC-ის, Android-ისა და iPhone-ისთვის.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2320b8f3'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='900' text-anchor='middle' fill='white'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234c8dff'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='900' text-anchor='middle' fill='white'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700;800&display=swap">
 <style>
-:root{--bg:#080d18;--panel:#111b2d;--panel2:#17243a;--line:#263750;--text:#f4f7fc;--muted:#9eacc1;--blue:#20b8f3;--cyan:#55d7ff;--purple:#7c5cff}
+:root{--bg:#0f1115;--panel:#171a21;--line:#2a2f39;--text:#eef0f3;--muted:#9aa1ad;--accent:#4c8dff;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-button,input{font:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"Noto Sans Georgian",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+button,input,textarea{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
-.container{width:min(1240px,92%);margin:auto}
-.topbar{background:#080d18ef;border-bottom:1px solid #26344b;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
-.header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.logo{font-size:27px;font-weight:950;letter-spacing:-1px;color:#fff}
-.logo span{color:var(--blue)}
-.nav{display:flex;align-items:center;gap:25px;color:#c4cede;font-size:14px}
-.nav a:hover{color:var(--cyan)}
-.header-actions{display:flex;align-items:center;gap:10px}
-.icon-btn,.auth-btn{border:1px solid var(--line);background:#142036;color:#fff;border-radius:9px;padding:10px 14px;cursor:pointer}
-.auth-btn.primary{background:linear-gradient(135deg,#159bd9,#2868d8);border:0;font-weight:700}
-.hero{position:relative;overflow:hidden;min-height:440px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(5,10,20,.96),rgba(5,10,20,.2)),url("background.jpg") center/cover}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 32%);pointer-events:none}
-.hero-content{position:relative;z-index:1;padding:70px 0;max-width:650px}
-.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:18px}
-.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;font-weight:950}
-.hero h1 span{color:var(--blue)}
-.hero p{color:#c2ccda;line-height:1.7;font-size:16px;max-width:520px;margin:20px 0 27px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:9px;padding:13px 19px;background:linear-gradient(135deg,#17aee8,#286ce0);color:white;font-weight:800;cursor:pointer}
-.btn.secondary{background:#1a2941;border:1px solid #344862}
-.stats{display:flex;gap:28px;margin-top:32px;color:#b8c5d6;font-size:12px}
-.stats strong{display:block;color:white;font-size:18px;margin-bottom:3px}
-.section{padding:48px 0}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
-.kicker{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.8px;margin-bottom:8px}
-.section-title{font-size:clamp(24px,3vw,32px);font-weight:900}
-.section-sub{color:var(--muted);font-size:13px;margin-top:7px}
-.featured{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
-.feature-card{position:relative;min-height:230px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#111b2d}
-.feature-card img{width:100%;height:100%;min-height:230px;object-fit:cover;display:block;opacity:.72}
-.feature-overlay{position:absolute;inset:0;padding:25px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,#050a15,transparent 85%)}
-.feature-overlay h3{font-size:24px;margin:8px 0}
-.tag{display:inline-flex;width:max-content;background:#0b9bd4;color:white;border-radius:5px;padding:5px 8px;font-size:10px;font-weight:800}
-.category-strip{display:flex;gap:10px;overflow-x:auto;padding:3px 0 12px}
-.category{white-space:nowrap;border:1px solid var(--line);background:#111b2d;color:#c9d4e3;padding:11px 17px;border-radius:8px;cursor:pointer;font-size:13px}
-.category.active,.category:hover{background:#087fb9;border-color:#159edb;color:white}
-.toolbar{display:flex;gap:12px;align-items:center;margin:18px 0 22px}
-.search-wrap{flex:1;position:relative}
-.search-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8091aa}
-.search{width:100%;background:#111b2d;border:1px solid var(--line);border-radius:9px;color:white;padding:14px 14px 14px 42px;outline:none}
-.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.game{background:linear-gradient(180deg,#142036,#0f1828);border:1px solid #263750;border-radius:13px;overflow:hidden;transition:.22s;min-width:0}
-.game:hover{transform:translateY(-5px);border-color:#168fc9;box-shadow:0 14px 35px #0005}
-.game-image{height:165px;position:relative;background:#1b2940;overflow:hidden}
-.game-image img{width:100%;height:100%;object-fit:cover;display:block}
-.platform{position:absolute;left:11px;top:11px;background:#07101ddf;border:1px solid #ffffff20;padding:5px 8px;border-radius:5px;font-size:10px;font-weight:800}
-.game-info{padding:15px}
-.game-info h3{font-size:16px;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.game-info p{font-size:12px;color:var(--muted);line-height:1.55;min-height:38px}
-.game-meta{font-size:11px;color:#58cfff;margin:12px 0}
-.card-actions{display:flex;gap:8px}
-.card-actions button{padding:9px 10px;border-radius:7px;border:0;cursor:pointer;font-size:12px;font-weight:700}
-.details{flex:1;background:#087fb9;color:white}
-.favorite{background:#263650;color:#fff;min-width:39px}
-.favorite.saved{background:#9c315a}
-.empty{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted);background:#111b2d;border:1px dashed var(--line);border-radius:12px}
-.about,.contact-section{background:linear-gradient(120deg,#101b2d,#0c1422);border:1px solid var(--line);border-radius:15px;padding:28px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
-.about p,.contact-copy p{color:var(--muted);line-height:1.8;font-size:14px}
-.about-points{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.point{background:#17243a;border:1px solid #293b55;padding:14px;border-radius:9px;font-size:12px;color:#d8e2ef}
-.point b{display:block;color:var(--cyan);font-size:15px;margin-bottom:5px}
-.link-btn{background:none;border:0;color:var(--cyan);cursor:pointer;font:inherit;text-decoration:underline}
-footer{border-top:1px solid #202e43;padding:28px 0;color:#8190a6;font-size:12px;margin-top:25px}
-.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.modal{display:none;position:fixed;inset:0;z-index:50;background:#020611d9;backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px}
-.modal.show{display:flex}
-.modal-box{background:#111b2d;border:1px solid #34445e;border-radius:15px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:24px}
-.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.modal-top h2{font-size:22px}
-.close{background:#263650;border:0;color:white;border-radius:7px;padding:8px 11px;cursor:pointer}
-.modal-box img{width:100%;max-height:240px;object-fit:cover;border-radius:9px;margin:10px 0}
-.modal-box p{color:#c0cada;line-height:1.65;font-size:13px;margin:9px 0}
-.form-field{margin:13px 0}
-.form-field label{display:block;color:#c7d3e3;font-size:12px;margin-bottom:7px}
-.form-field input,.contact-form textarea{width:100%;background:#0b1423;border:1px solid #34445e;color:#fff;padding:12px;border-radius:8px;outline:none}
-.form-note{color:#91a0b5;font-size:11px;line-height:1.6;margin-top:12px}
-.form-error{color:#ff8d9e;font-size:12px;margin-top:10px}
-.form-success{color:#78e0b2;font-size:12px;margin-top:10px}
-.google-auth-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 16px;border-radius:9px;border:1px solid #d5d9df;background:#fff;color:#202124;font-weight:700;cursor:pointer;transition:.2s}
-.google-auth-btn:hover{background:#f1f3f4}
-.google-auth-btn:disabled{opacity:.65;cursor:wait}
-.google-g{font-weight:900;font-size:20px;color:#4285f4}
-.profile-row{display:flex;align-items:center;gap:13px;background:#17243a;padding:14px;border-radius:10px;margin:12px 0}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-.contact-copy p{margin-top:12px}
-.contact-form{background:#111b2d;border:1px solid #263750;border-radius:12px;padding:20px}
-.contact-form textarea{min-height:120px;resize:vertical;font:inherit}
-.contact-form input[type="text"],.contact-form input[type="email"]{width:100%;background:#0b1423;border:1px solid #34445e;color:#fff;padding:12px;border-radius:8px}
-.contact-form input[type="file"]{width:100%;color:#c7d3e3;font-size:12px}
-.upload-box{border:1px dashed #3c5b7c;border-radius:9px;padding:14px;background:#0b1423}
-.upload-hint{font-size:11px;color:#91a0b5;line-height:1.6;margin-top:7px}
-#imagePreview{display:none;max-width:100%;max-height:190px;object-fit:contain;border-radius:8px;margin-top:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.container{width:min(1200px,92%);margin:auto}
 .hidden{display:none!important}
-.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#169ed8,#7659e8);font-weight:900}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.header{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-size:21px;font-weight:800}.logo span{color:var(--accent)}
+.nav{display:flex;gap:28px;font-size:14px;color:var(--muted)}.nav a:hover{color:var(--text)}
+.header-actions{min-width:90px;display:flex;justify-content:flex-end}
+.btn,.auth-btn{display:inline-flex;justify-content:center;border:1px solid transparent;border-radius:6px;padding:11px 22px;background:var(--accent);color:#08101f;font-weight:700;font-size:14px;cursor:pointer}
+.btn:hover,.auth-btn:hover{filter:brightness(1.1)}
+.hero{min-height:480px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(15,17,21,.97) 35%,rgba(15,17,21,.45)),url("background.jpg") center/cover}
+.hero-content{padding:72px 0}
+.eyebrow,.kicker{display:none}
+.hero h1{font-size:clamp(36px,5.5vw,60px);line-height:1.1;font-weight:800;letter-spacing:-1px}
+.hero p{max-width:500px;margin:20px 0 28px;color:#c3c8d1}
+.stats{display:flex;gap:40px;margin-top:40px;font-size:12px;color:var(--muted)}
+.stats strong{display:block;font-size:17px;color:var(--text)}
+.section{padding:64px 0 0}
+.section-head{margin-bottom:24px}
+.section-title{font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.3}
+.section-sub{color:var(--muted);font-size:14px;margin-top:4px}
+.featured{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.feature-card{position:relative;height:280px;border-radius:8px;overflow:hidden;background:var(--panel)}
+.feature-card img,.game-image img{width:100%;height:100%;object-fit:cover;display:block}
+.feature-overlay{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 70%)}
+.feature-overlay h3{font-size:20px}.tag{font-size:11px;color:#c3c8d1}
+.category-strip{display:flex;gap:24px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.category{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;white-space:nowrap;color:var(--muted);font-size:14px;cursor:pointer}
+.category.active{color:var(--text);border-color:var(--accent)}
+.toolbar{margin:20px 0}.search-wrap{position:relative;max-width:360px}
+.search-wrap span{position:absolute;left:13px;top:9px;color:var(--muted)}
+.search,.form-field input,.contact-form textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 13px}
+.search{padding-left:38px}
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.game,.modal-box,.contact-form{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.game{overflow:hidden;display:flex;flex-direction:column}.game:hover{border-color:#4a5262}
+.game-image{height:165px;position:relative}
+.platform{position:absolute;left:10px;top:10px;background:#0f1115e6;border-radius:4px;padding:2px 8px;font-size:11px}
+.game-info{padding:16px;display:flex;flex-direction:column;flex:1}
+.game-info h3{font-size:15px;line-height:1.4}
+.game-info p{font-size:13px;color:var(--muted);margin-top:6px}
+.game-meta{font-size:12px;color:var(--muted);margin:auto 0 12px;padding-top:12px}
+.card-actions{display:flex;gap:8px}
+.card-actions button,.close{background:none;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:13px;cursor:pointer}
+.card-actions .details{flex:1}.card-actions button:hover,.close:hover{border-color:var(--accent)}
+.favorite.saved{color:#ff6b81}
+.empty{grid-column:1/-1;text-align:center;padding:48px;color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+.about,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;border-top:1px solid var(--line);padding-top:48px}
+.about p,.contact-copy p{color:var(--muted);font-size:14px;margin-top:14px}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-content:center}
+.point{font-size:13px;color:var(--muted)}.point b{display:block;font-size:14px;color:var(--text)}
+.contact-form{padding:24px}
+.form-field{margin-bottom:14px}.form-field label{display:block;font-size:13px;margin-bottom:6px}
+.contact-form textarea{min-height:120px;resize:vertical}
+.contact-form input[type=file]{font-size:12px}
+.upload-hint,.form-note{font-size:12px;color:var(--muted);margin-top:8px}
+#imagePreview{display:none;max-width:100%;max-height:190px;margin-top:12px}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0;font-size:12px;color:var(--muted)}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.link-btn{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:#000b;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.modal-box{width:min(500px,100%);max-height:90vh;overflow:auto;padding:24px}
+.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-top h2{font-size:19px}
+.modal-box img{width:100%;max-height:240px;object-fit:cover;border-radius:6px}
+.modal-box p{font-size:14px;color:#c3c8d1;margin:10px 0}
+.google-auth-btn{width:100%;display:flex;justify-content:center;gap:12px;padding:12px;border:0;border-radius:6px;background:#fff;color:#202124;font-weight:700;cursor:pointer}
+.form-error{color:#ff8d9e;font-size:13px;margin-top:10px}.form-success{color:#78e0b2;font-size:13px;margin-top:10px}
+.profile-row{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--line);overflow:hidden}
 @media(max-width:950px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){
- .header{height:auto;min-height:68px;flex-wrap:wrap;padding:13px 0}
- .nav{order:3;width:100%;justify-content:center;gap:12px;padding:5px 0;font-size:12px}
- .hero{min-height:370px}.featured,.about,.contact-grid{grid-template-columns:1fr}
- .feature-card,.feature-card img{min-height:190px}
- .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .game-image{height:125px}.game-info{padding:11px}
- .section{padding:35px 0}.contact-section{padding:20px}
-}
-@media(max-width:420px){.logo{font-size:22px}.games{grid-template-columns:1fr 1fr}.game-image{height:112px}.stats{gap:18px}}
+.header{flex-wrap:wrap;padding:10px 0;row-gap:4px}.nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:12px}
+html{scroll-padding-top:115px}
+.featured,.about,.contact-grid{grid-template-columns:1fr;gap:24px}.feature-card{height:200px}
+.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game-image{height:115px}.game-info{padding:11px}
+.section{padding-top:44px}.hero{min-height:400px}.stats{gap:24px}}
+.c-bar{display:flex;gap:12px;margin-bottom:16px}
+select,#community input,#community textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;color:var(--text)}
+#cFilter{max-width:300px}
+#cForm{display:grid;gap:10px;margin-bottom:20px}#cForm textarea{min-height:90px}#cForm .btn{justify-self:start}
+.thread{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px;overflow-wrap:anywhere}
+.thread h3{font-size:16px}.thread small{color:var(--muted);font-size:12px}.thread p{white-space:pre-wrap;font-size:14px;margin:8px 0}
+.reply{border-left:2px solid var(--line);padding-left:12px;margin:10px 0}
+.reply-form{display:flex;gap:8px;margin-top:10px}
+.thread summary{cursor:pointer;font-size:13px;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -132,6 +115,7 @@ footer{border-top:1px solid #202e43;padding:28px 0;color:#8190a6;font-size:12px;
 <nav class="nav">
 <a href="#">მთავარი</a>
 <a href="#games">თამაშები</a>
+<a href="#community">საზოგადოება</a>
 <a href="#about">ჩვენ შესახებ</a>
 <a href="#contact">დაგვიკავშირდი</a>
 </nav>
@@ -145,9 +129,9 @@ footer{border-top:1px solid #202e43;padding:28px 0;color:#8190a6;font-size:12px;
 <section class="hero">
 <div class="container hero-content">
 <div class="eyebrow">YOUR NEXT GAME STARTS HERE</div>
-<h1>ENTER THE<br><span>GAMING WORLD</span></h1>
+<h1>იპოვე შენი<br>შემდეგი თამაში</h1>
 <p>აღმოაჩინე საინტერესო თამაშები ერთ სივრცეში. აირჩიე პლატფორმა, გაეცანი თამაშის ინფორმაციას და გადადი ჩამოტვირთვის ოფიციალურ გვერდზე.</p>
-<a class="btn" href="#games">თამაშების ნახვა →</a>
+<a class="btn" href="#games">თამაშების ნახვა</a>
 <div class="stats">
 <div><strong id="gameCount">9</strong>თამაშების ჩანაწერი</div>
 <div><strong>PC · MOBILE</strong>სხვადასხვა პლატფორმა</div>
@@ -162,11 +146,11 @@ footer{border-top:1px solid #202e43;padding:28px 0;color:#8190a6;font-size:12px;
 <div class="featured">
 <a class="feature-card" href="#games">
 <img src="forza.jpg" loading="lazy" alt="Forza Horizon 5">
-<div class="feature-overlay"><span class="tag">FEATURED · PC</span><h3>Forza Horizon 5</h3><span style="font-size:12px;color:#c5d1e0">გახსენი თამაშების კატალოგი →</span></div>
+<div class="feature-overlay"><span class="tag">FEATURED · PC</span><h3>Forza Horizon 5</h3><span style="font-size:12px;color:#c5d1e0">გახსენი თამაშების კატალოგი</span></div>
 </a>
 <a class="feature-card" href="#games">
 <img src="minecraft.jpg" loading="lazy" alt="Minecraft">
-<div class="feature-overlay"><span class="tag">ANDROID · iPHONE</span><h3>მობილური თამაშები</h3><span style="font-size:12px;color:#c5d1e0">იპოვე მობილური თამაშები →</span></div>
+<div class="feature-overlay"><span class="tag">ANDROID · iPHONE</span><h3>მობილური თამაშები</h3><span style="font-size:12px;color:#c5d1e0">იპოვე მობილური თამაშები</span></div>
 </a>
 </div>
 </section>
@@ -188,6 +172,20 @@ footer{border-top:1px solid #202e43;padding:28px 0;color:#8190a6;font-size:12px;
 <div class="search-wrap"><span>⌕</span><input class="search" id="search" type="search" placeholder="მოძებნე თამაში..."></div>
 </div>
 <div class="games" id="gamesList"></div>
+</section>
+
+<section class="section container" id="community">
+<div class="section-head"><h2 class="section-title">საზოგადოება</h2><p class="section-sub">დასვი კითხვა, გააზიარე რჩევა და იპოვე თანამოთამაშე</p></div>
+<div class="c-bar"><select id="cFilter" aria-label="თამაშით გაფილტვრა"></select></div>
+<button class="btn hidden" id="cLogin" type="button" onclick="openAuth()">შედი, რომ დაწერო</button>
+<form id="cForm" class="hidden">
+<select id="cGame" aria-label="თამაში"></select>
+<input id="cTitle" required minlength="3" maxlength="120" placeholder="თემის სათაური">
+<textarea id="cBody" required maxlength="3000" placeholder="რას გაუზიარებ სხვებს?"></textarea>
+<button class="btn">გამოქვეყნება</button>
+</form>
+<p class="form-error" id="cError" aria-live="polite"></p>
+<div id="cList"></div>
 </section>
 
 <section class="section container" id="about">
@@ -252,7 +250,7 @@ method="POST" enctype="multipart/form-data">
 <img id="imagePreview" alt="ატვირთული სურათის წინასწარი ნახვა">
 </div>
 
-<button class="btn" id="contactSubmit" type="submit" style="width:100%">შეტყობინების გაგზავნა →</button>
+<button class="btn" id="contactSubmit" type="submit" style="width:100%">შეტყობინების გაგზავნა</button>
 </form>
 </div>
 </div>
@@ -299,6 +297,7 @@ method="POST" enctype="multipart/form-data">
 <div class="modal-box" role="dialog" aria-modal="true" aria-label="კონფიდენციალურობა">
 <div class="modal-top"><h2>კონფიდენციალურობა</h2><button class="close" aria-label="დახურვა" onclick="closeModal('privacyModal')">✕</button></div>
 <p>საკონტაქტო ფორმით გამოგზავნილი სახელი, ელფოსტა, შეტყობინება და სურათი გადაიცემა FormSubmit სერვისის მეშვეობით და გამოიყენება მხოლოდ თქვენთვის პასუხის გასაცემად.</p>
+<p>საზოგადოებაში დაწერილი თემები, პასუხები და შენი სახელი საჯაროა, ყველა სტუმარი ხედავს.</p>
 <p>რჩეული თამაშები ინახება მხოლოდ თქვენს ბრაუზერში.</p>
 <p>Google-ით შესვლის ჩართვის შემთხვევაში ავტორიზაციისთვის გამოიყენება Supabase, საიტი კი მიიღებს თქვენს სახელს, ელფოსტას და პროფილის ფოტოს.</p>
 <p>მონაცემების წასაშლელად მოგვწერეთ საკონტაქტო ფორმით.</p>
@@ -331,8 +330,8 @@ let favoritesOnly=false;
 let supabaseClient=null;
 let currentUser=null;
 
-const SUPABASE_URL="შენი_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY="შენი_SUPABASE_ANON_PUBLIC_KEY";
+const SUPABASE_URL="https://wlcdioxleftaoymtayut.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_fBwj93ia43KIEVY9LRVIsw_xzSaAC3x";
 
 if(
 window.supabase &&
@@ -380,7 +379,7 @@ card.innerHTML=`
 <p></p>
 <div class="game-meta"></div>
 <div class="card-actions">
-<button class="details" type="button">დეტალები →</button>
+<button class="details" type="button">დეტალები</button>
 <button class="favorite ${saved?"saved":""}" type="button">${saved?"♥":"♡"}</button>
 </div>
 </div>`;
@@ -650,13 +649,91 @@ document.querySelectorAll(".modal.show").forEach(m=>m.classList.remove("show"));
 window.addEventListener("pageshow",()=>{
 const button=document.getElementById("contactSubmit");
 button.disabled=false;
-button.textContent="შეტყობინების გაგზავნა →";
+button.textContent="შეტყობინების გაგზავნა";
 });
 
 document.getElementById("year").textContent=new Date().getFullYear();
 document.getElementById("gameCount").textContent=games.length;
 updateHeader();
 renderGames();
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
+const names=["ზოგადი",...games.map(g=>g.name)];
+$("cFilter").add(new Option("ყველა თემა",""));
+names.forEach(n=>{$("cFilter").add(new Option(n,n));$("cGame").add(new Option(n,n));});
+if(!supabaseClient){$("cList").appendChild(el("div","საზოგადოება მალე ჩაირთვება.","empty"));return;}
+const db=supabaseClient;
+const fail=()=>{$("cError").textContent="ვერ შესრულდა. სცადე თავიდან.";};
+const meta=x=>x.author+" · "+new Date(x.created_at).toLocaleDateString("ka-GE");
+function removeButton(table,row){
+const b=el("button","წაშლა","link-btn");
+b.onclick=async()=>{
+if(b.textContent==="წაშლა"){b.textContent="დაადასტურე წაშლა";return;}
+const {error}=await db.from(table).delete().eq("id",row.id);
+if(error)fail();else load();
+};
+return b;
+}
+let request=0;
+async function load(){
+const current=++request;
+let q=db.from("posts").select("*, replies(*)").order("created_at",{ascending:false}).limit(30);
+if($("cFilter").value)q=q.eq("game",$("cFilter").value);
+const {data,error}=await q;
+if(current!==request)return;
+if(error){fail();return;}
+$("cError").textContent="";
+$("cList").innerHTML="";
+if(!data.length)$("cList").appendChild(el("div","ჯერ თემა არ არის. დაწერე პირველი.","empty"));
+data.forEach(post=>{
+const card=el("article","","thread");
+card.append(el("h3",post.title),el("small",post.game+" · "+meta(post)),el("p",post.body));
+if(currentUser?.id===post.user_id)card.append(removeButton("posts",post));
+const d=el("details");
+d.append(el("summary","პასუხები ("+post.replies.length+")"));
+post.replies.sort((a,b)=>a.id-b.id).forEach(x=>{
+const box=el("div","","reply");
+box.append(el("small",meta(x)),el("p",x.body));
+if(currentUser?.id===x.user_id)box.append(removeButton("replies",x));
+d.append(box);
+});
+if(currentUser){
+const f=el("form","","reply-form"),i=el("input"),b=el("button","პასუხი","btn");
+i.required=true;i.maxLength=1000;i.placeholder="დაწერე პასუხი";
+f.append(i,b);
+f.onsubmit=async e=>{
+e.preventDefault();
+if(!i.value.trim())return;
+b.disabled=true;
+const {error}=await db.from("replies").insert({post_id:post.id,body:i.value.trim()});
+if(error){b.disabled=false;fail();}else load();
+};
+d.append(f);
+}
+card.append(d);
+$("cList").appendChild(card);
+});
+}
+$("cFilter").onchange=load;
+$("cForm").onsubmit=async e=>{
+e.preventDefault();
+const b=e.target.querySelector("button");
+b.disabled=true;
+const {error}=await db.from("posts").insert({game:$("cGame").value,title:$("cTitle").value.trim(),body:$("cBody").value.trim()});
+b.disabled=false;
+if(error){fail();return;}
+e.target.reset();load();
+};
+db.auth.onAuthStateChange((_e,session)=>{
+currentUser=session?.user||null;
+$("cForm").classList.toggle("hidden",!currentUser);
+$("cLogin").classList.toggle("hidden",!!currentUser);
+setTimeout(load,0);
+});
+})();
 </script>
 </body>
 </html>
