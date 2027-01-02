@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Vort Dodge | VortPlayX</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0f1115;font-family:system-ui,sans-serif;color:#eef0f3}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+a{position:fixed;top:12px;right:14px;color:#4c8dff;text-decoration:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<a href="./">← საიტზე</a>
+<script>
+const c=document.getElementById("c"),x=c.getContext("2d");
+let W,H,ship,rocks,score,timer,state="start",last=0,target,endedAt=0,best=0;
+const keys={};
+let level=1,banner=0;
+const skies=["#1d3b70","#3d2a70","#6b2740","#14584f","#6b4a18"];
+function makeRock(){
+const o=document.createElement("canvas");o.width=o.height=128;
+const g=o.getContext("2d");
+g.beginPath();
+for(let i=0;i<14;i++){const a=i/14*Math.PI*2,d=50+Math.random()*13;g.lineTo(64+Math.cos(a)*d,64+Math.sin(a)*d);}
+g.closePath();g.clip();
+const l=g.createRadialGradient(40,38,6,64,64,72);
+l.addColorStop(0,"#b9a896");l.addColorStop(.45,"#6e6055");l.addColorStop(1,"#1c1815");
+g.fillStyle=l;g.fillRect(0,0,128,128);
+for(let i=0;i<500;i++){g.fillStyle=Math.random()<.5?"rgba(0,0,0,.25)":"rgba(255,240,220,.12)";g.fillRect(Math.random()*128,Math.random()*128,2,2);}
+for(let i=0;i<7;i++){
+const a=25+Math.random()*78,b=25+Math.random()*78,q=4+Math.random()*11;
+g.fillStyle="rgba(0,0,0,.35)";g.beginPath();g.arc(a,b,q,0,7);g.fill();
+g.strokeStyle="rgba(255,235,210,.28)";g.lineWidth=2;g.beginPath();g.arc(a,b,q,0,2.2);g.stroke();
+}
+return o;
+}
+const rockArt=[makeRock(),makeRock(),makeRock(),makeRock(),makeRock()];
+let items=[],itemTimer=0,shield=false,safe=0,ac;
+const stars=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.08}));
+function beep(f,d){
+if(!ac)return;
+const o=ac.createOscillator(),g=ac.createGain();
+o.frequency.value=f;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);
+o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);
+}
+try{best=+localStorage.getItem("vortBest")||0;}catch(e){}
+function resize(){
+W=innerWidth;H=innerHeight;
+const d=devicePixelRatio||1;
+c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+if(ship){ship.x=Math.min(ship.x,W-18);target=ship.x;}
+}
+addEventListener("resize",resize);resize();
+function reset(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}level=1;banner=2;items=[];itemTimer=2;shield=false;safe=0;ship={x:W/2};target=W/2;rocks=[];score=0;timer=0;state="play";}
+c.addEventListener("pointerdown",e=>{
+if(state!=="play"){if(performance.now()-endedAt>600)reset();}
+if(state==="play")target=e.clientX;
+});
+c.addEventListener("pointermove",e=>{if(state==="play")target=e.clientX;});
+addEventListener("keydown",e=>{keys[e.key]=true;if(state!=="play"&&e.key===" "&&performance.now()-endedAt>600)reset();});
+addEventListener("keyup",e=>keys[e.key]=false);
+function text(t,y,s,col){x.fillStyle=col||"#eef0f3";x.font="700 "+s+"px system-ui";x.textAlign="center";x.fillText(t,W/2,y);}
+function loop(now){
+const dt=Math.min((now-last)/1000,.05);last=now;
+x.fillStyle="#05070d";x.fillRect(0,0,W,H);
+const neb=x.createRadialGradient(W*.75,H*.25,0,W*.75,H*.25,Math.max(W,H)*.7);
+neb.addColorStop(0,skies[(level-1)%skies.length]);neb.addColorStop(1,"transparent");
+x.fillStyle=neb;x.fillRect(0,0,W,H);
+const y=H-70;
+x.fillStyle="#5d6a85";
+for(const t of stars){t.y=(t.y+t.v*dt*(state==="play"?3:1))%1;x.fillRect(t.x*W,t.y*H,2,2);}
+if(state==="play"){
+score+=dt*10;timer-=dt;banner-=dt;
+const next=1+Math.floor(score/200);
+if(next>level){level=next;banner=2;beep(660,.35);}
+if(keys.ArrowLeft)target-=420*dt;
+if(keys.ArrowRight)target+=420*dt;
+target=Math.max(18,Math.min(W-18,target));
+ship.x+=(target-ship.x)*Math.min(1,dt*14);
+if(timer<=0){
+const r=12+Math.random()*18;
+rocks.push({x:r+Math.random()*(W-2*r),y:-r,r,v:150+Math.random()*100+level*35,a:0,s:Math.random()*4-2,i:Math.floor(Math.random()*rockArt.length)});
+timer=Math.max(.18,.65-level*.06)*Math.max(.5,Math.min(1.4,500/W));
+}
+safe-=dt;itemTimer-=dt;
+if(itemTimer<=0){items.push({x:20+Math.random()*(W-40),y:-20,s:Math.random()<.2});itemTimer=1.2+Math.random();}
+for(const i of items){
+i.y+=190*dt;
+if(Math.hypot(i.x-ship.x,i.y-y)<30){
+i.got=true;
+if(i.s){shield=true;beep(520,.25);}else{score+=25;beep(880,.12);}
+}
+}
+items=items.filter(i=>!i.got&&i.y<H+30);
+for(const k of rocks){
+k.y+=k.v*dt;
+if(safe<=0&&Math.hypot(k.x-ship.x,k.y-y)<k.r+12){
+if(shield){shield=false;safe=1;k.y=H+99;beep(240,.3);continue;}
+beep(110,.5);if(navigator.vibrate)navigator.vibrate(150);
+state="over";endedAt=now;
+if(Math.floor(score)>best){best=Math.floor(score);try{localStorage.setItem("vortBest",best);}catch(e){}}
+}
+}
+rocks=rocks.filter(k=>k.y<H+40);
+}
+if(state!=="start"){
+for(const k of rocks){
+k.a+=k.s*dt;x.save();x.translate(k.x,k.y);x.rotate(k.a);x.drawImage(rockArt[k.i],-k.r*1.15,-k.r*1.15,k.r*2.3,k.r*2.3);x.restore();
+}
+for(const i of items){
+x.fillStyle=i.s?"#5ee0b5":"#ffcc4d";x.beginPath();x.arc(i.x,i.y,11,0,7);x.fill();
+x.fillStyle="#0f1115";x.font="800 13px system-ui";x.textAlign="center";x.fillText(i.s?"ფ":"+",i.x,i.y+5);
+}
+x.fillStyle="#ff9d42";x.beginPath();x.moveTo(ship.x-7,y+14);x.lineTo(ship.x,y+24+Math.random()*10);x.lineTo(ship.x+7,y+14);x.fill();
+const metal=x.createLinearGradient(ship.x-20,0,ship.x+20,0);
+metal.addColorStop(0,"#4a5568");metal.addColorStop(.5,"#eef4ff");metal.addColorStop(1,"#3b4556");
+x.fillStyle=metal;x.beginPath();x.moveTo(ship.x,y-24);x.lineTo(ship.x+8,y);x.lineTo(ship.x+20,y+16);x.lineTo(ship.x,y+9);x.lineTo(ship.x-20,y+16);x.lineTo(ship.x-8,y);x.fill();
+x.fillStyle="#2f7dff";x.beginPath();x.arc(ship.x,y-4,4,0,7);x.fill();
+if(shield||safe>0){x.strokeStyle="#5ee0b5";x.lineWidth=2;x.beginPath();x.arc(ship.x,y,30,0,7);x.stroke();}
+text("დონე "+level+"  ·  ქულა: "+Math.floor(score),52,17);
+if(state==="play"&&banner>0)text("დონე "+level,H/3,36,"#8fb8ff");
+}
+if(state==="start"){text("VORT DODGE",H/2-30,34,"#4c8dff");text("შეეხე დასაწყებად",H/2+14,18);text("აარიდე მეტეორებს, აკრიფე მონეტები და ფარი",H/2+44,14,"#9aa1ad");}
+if(state==="over"){text("თამაში დასრულდა",H/2-20,26);text("რეკორდი: "+best,H/2+16,18,"#4c8dff");text("შეეხე თავიდან სათამაშოდ",H/2+48,15,"#9aa1ad");}
+requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
